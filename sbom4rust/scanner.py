@@ -76,8 +76,9 @@ class CargoScanner:
                         # Dep could specify version e.g. package version.
                         # If not get dep version from module
                         if " " in dep:
-                            # Version specified
-                            dep_package, dep_version = dep.split(" ")
+                            # Version specified, optionally followed by
+                            # the source e.g. package version (source)
+                            dep_package, dep_version = dep.split(" ")[:2]
                             # if self.get_package(dep_package, dep_version) is None:
                             #     # Need to add package
                             #     dep_version = self.add_package(dep)
